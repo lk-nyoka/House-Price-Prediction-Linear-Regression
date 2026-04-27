@@ -1,19 +1,19 @@
-# 🏠 House Price Prediction — Linear Regression
+# 🏠 House Price Prediction — Linear Regression & Random Forest
 
-A supervised machine learning project predicting house sale prices
-using Linear Regression. Built as part of my Data Science learning journey.
+A supervised machine learning project predicting house sale prices.
+Built as part of my Data Science learning journey.
 
 ---
 
 ## 📌 Project Overview
 
-This project builds a Linear Regression model trained on 1,460 house
-sales to predict SalePrice based on 8 key features. It covers the full
-ML workflow — data cleaning, feature selection, model training, evaluation,
-and visualisation.
+This project builds and compares two ML models trained on 1,460 house
+sales to predict SalePrice. It starts with a Linear Regression baseline
+then applies feature engineering and a Sklearn Pipeline with Random Forest
+to significantly improve performance.
 
-**Business Goal:** Given a set of house features, predict the sale price
-as accurately as possible.
+**Business Goal:** Given house features, predict sale price as accurately
+as possible.
 
 ---
 
@@ -25,37 +25,38 @@ as accurately as possible.
 
 ## 🔑 Features Used
 
-- GrLivArea — Above ground living area
-- BedroomAbvGr — Number of bedrooms
-- FullBath — Number of full bathrooms
-- GarageCars — Garage capacity
-- YearBuilt — Year the house was built
-- OverallQual — Overall quality rating
-- TotalBsmtSF — Total basement area
-- 1stFlrSF — First floor area
+**Original:**
+- OverallQual, GrLivArea, GarageCars, TotalBsmtSF
+- FullBath, YearBuilt, TotRmsAbvGrd, Fireplaces
+
+**Engineered:**
+- TotalSF — combined basement, first and second floor area
+- HouseAge — years between built and sold
+- TotalBaths — all bathrooms combined
+- QualityArea — OverallQual × GrLivArea
+- YearsSinceRemodel — years since last renovation
 
 ---
 
 ## 🛠️ What Was Done
 
 - Loaded and inspected 1,460 rows and 81 columns
-- Identified and removed columns with high missing values
-- Selected 8 most impactful numeric features
-- Split data 80/20 into training and test sets
-- Trained a Linear Regression model using Scikit-learn
-- Evaluated using MAE and R² Score
-- Visualised Actual vs Predicted prices with scatter plot
+- Selected 8 impactful numeric features for baseline model
+- Trained Linear Regression baseline
+- Engineered 5 new features from existing columns
+- Built Sklearn Pipeline — imputation, scaling, Random Forest
+- Evaluated and compared both models
+- Visualised Actual vs Predicted for both models
 
 ---
 
 ## 📊 Model Results
 
-| Metric | Score |
-|---|---|
-| R² Score | 0.80 |
-| Mean Absolute Error | $24,936 |
-
-The model explains 80% of house price variation using only 8 features.
+| Metric | Linear Regression | Random Forest + FE |
+|---|---|---|
+| R² Score | 0.8022 | 0.8953 |
+| MAE | $24,936 | $18,225 |
+| Improvement | — | +0.093 R² / -$6,711 MAE |
 
 ---
 
@@ -82,11 +83,11 @@ house-price-prediction/
 
 ## 💡 Key Learnings
 
-- R² Score measures how much price variation the model explains
-- MAE gives the average dollar error on unseen predictions
-- train_test_split prevents the model from memorising the data
-- More features don't always mean better results — quality over quantity
-- Expensive houses are harder to predict — visible in the scatter plot spread
+- Feature engineering often matters more than model selection
+- Combining related columns into one feature gives models clearer signals
+- Sklearn Pipelines prevent data leakage and simplify deployment
+- Random Forest handles non-linear relationships Linear Regression misses
+- R² and MAE together tell a more complete story than either alone
 
 ---
 
